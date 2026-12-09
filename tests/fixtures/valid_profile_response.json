@@ -1,0 +1,17 @@
+{
+  "name": "FinPulse Analytics Portal",
+  "budget_inr_per_month": 50000,
+  "description": "Real-time personal finance analytics SaaS with FastAPI backend, PostgreSQL database, Redis cache, and React dashboard.",
+  "tech_stack": {
+    "backend": "Python FastAPI",
+    "database": "PostgreSQL",
+    "cache": "Redis",
+    "frontend": "React",
+    "hosting": "cloud-agnostic"
+  },
+  "non_functional_requirements": [
+    "99.9% uptime SLA",
+    "Audit logging for financial events",
+    "Sub-200ms p95 API latency"
+  ]
+}

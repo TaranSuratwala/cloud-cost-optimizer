@@ -1,0 +1,10 @@
+Generate 12 to 20 synthetic billing records as a JSON array for this project profile.
+Constraints:
+- Exact billing month for every record: {billing_month}
+- Hosting naming style: {hosting_hint}
+- Monthly budget: {budget_inr} INR
+- Target total billing cost: ~{target_total_inr} INR (allowed range: {min_total_inr} to {max_total_inr} INR)
+- Required categories (all 5 must appear at least once): compute, database, storage, networking, monitoring
+
+Project Profile:
+{profile_json}

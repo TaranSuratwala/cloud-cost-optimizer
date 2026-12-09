@@ -1,0 +1,3 @@
+huggingface-hub==2.6.0
+python-dotenv==1.2.4
+jsonschema==4.26.0

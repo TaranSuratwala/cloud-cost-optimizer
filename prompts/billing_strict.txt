@@ -1,0 +1,9 @@
+RETRY — STRICT JSON VALIDATION MODE.
+Your previous billing array failed validation with these exact errors:
+{validation_errors}
+
+Fix every error above.
+Output ONLY a raw JSON array starting with [ and ending with ]. Include 12 to 20 records, use the exact required month, cover all 5 required categories (compute, database, storage, networking, monitoring), keep total cost within the allowed INR band, and include no markdown or prose.
+
+Original request:
+{original_user_prompt}

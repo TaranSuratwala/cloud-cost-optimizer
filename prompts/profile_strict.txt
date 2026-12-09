@@ -1,0 +1,10 @@
+RETRY — STRICT JSON VALIDATION MODE.
+Your previous response failed JSON parsing or schema validation with these exact errors:
+{validation_errors}
+
+Fix every error above.
+Output ONLY a raw JSON object starting with {{ and ending with }}. No markdown fences, no commentary, no extra keys.
+Use only information present in the input. If a value is unknown, use null or an empty list. Do not invent facts, budgets, or technologies.
+
+Original input:
+{original_user_prompt}

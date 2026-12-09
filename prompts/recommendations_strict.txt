@@ -1,0 +1,9 @@
+RETRY — STRICT JSON VALIDATION MODE.
+Your previous recommendations array failed validation with these exact errors:
+{validation_errors}
+
+Fix every error above.
+Output ONLY a raw JSON array starting with [ and ending with ]. Include 6 to 10 objects, only use exact non-zero billing service names, use INR only (no '$' or USD), omit numeric free-tier quotas, include >=1 open_source or free_tier item, span >=3 distinct providers, use unique titles, and include no markdown or prose.
+
+Original request:
+{original_user_prompt}

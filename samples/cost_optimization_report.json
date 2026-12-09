@@ -1,0 +1,169 @@
+{
+  "project_name": "FinPulse Analytics Portal",
+  "analysis": {
+    "total_monthly_cost": 61500.0,
+    "budget": 50000.0,
+    "budget_variance": 11500.0,
+    "service_costs": {
+      "Managed App Compute": 15000.0,
+      "Background Worker Nodes": 7500.0,
+      "CI/CD Build Minutes": 1000.0,
+      "Managed PostgreSQL": 12500.0,
+      "Managed Redis Cache": 4500.0,
+      "Object Storage": 2800.0,
+      "Block Storage Volumes": 3200.0,
+      "Database Backup Snapshots": 1500.0,
+      "Application Load Balancer": 2200.0,
+      "Outbound Data Transfer": 3800.0,
+      "Managed NAT Gateway": 1800.0,
+      "APM and Log Analytics": 4200.0,
+      "Uptime and Alerting": 900.0,
+      "Container Registry": 600.0
+    },
+    "high_cost_services": {
+      "Managed App Compute": 15000.0,
+      "Managed PostgreSQL": 12500.0
+    },
+    "is_over_budget": true
+  },
+  "recommendations": [
+    {
+      "title": "Right-size and autoscale Managed App Compute",
+      "service": "Managed App Compute",
+      "current_cost": 15000.0,
+      "potential_savings": 4500.0,
+      "recommendation_type": "right_sizing",
+      "description": "Estimated off-peak CPU headroom suggests moving from fixed over-provisioned nodes to smaller autoscaled instances; verify current compute rates on provider pricing pages.",
+      "implementation_effort": "medium",
+      "risk_level": "low",
+      "steps": [
+        "Profile p95 CPU and memory utilization across peak and off-peak hours for two weeks.",
+        "Configure target-tracking autoscaling with a smaller baseline instance family in staging first."
+      ],
+      "cloud_providers": [
+        "AWS",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Apply 1-year committed discount to Managed PostgreSQL",
+      "service": "Managed PostgreSQL",
+      "current_cost": 12500.0,
+      "potential_savings": 3500.0,
+      "recommendation_type": "reserved_or_committed",
+      "description": "Steady 720-hour monthly database runtime makes a committed-use or reserved instance plan a strong fit for estimated savings; confirm discount terms on the provider pricing page.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Verify baseline database vCPU and RAM requirements before locking capacity.",
+        "Purchase a 1-year convertible commitment covering steady-state primary and standby usage."
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure"
+      ]
+    },
+    {
+      "title": "Run Background Worker Nodes on spot capacity",
+      "service": "Background Worker Nodes",
+      "current_cost": 7500.0,
+      "potential_savings": 4000.0,
+      "recommendation_type": "alternative_provider",
+      "description": "Fault-tolerant async analytics jobs can run on spot/preemptible compute or lower-cost DigitalOcean droplets for substantial estimated savings; check current spot rates on provider pricing pages.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Make analytics worker tasks idempotent with queue retry checkpoints.",
+        "Route non-urgent batch queues to spot or preemptible worker pools with on-demand fallback."
+      ],
+      "cloud_providers": [
+        "GCP",
+        "DigitalOcean"
+      ]
+    },
+    {
+      "title": "Self-host Open Source Prometheus and Grafana stack",
+      "service": "APM and Log Analytics",
+      "current_cost": 4200.0,
+      "potential_savings": 2800.0,
+      "recommendation_type": "open_source",
+      "description": "Replacing high-ingestion commercial APM retention with Open Source Prometheus, Loki, and Grafana while keeping audit log filters yields estimated monthly savings; verify storage costs before migrating.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Deploy Prometheus and Grafana Loki in the existing cluster with retention policies.",
+        "Filter debug logs at ingestion while preserving mandatory financial audit events."
+      ],
+      "cloud_providers": [
+        "Open Source"
+      ]
+    },
+    {
+      "title": "Use provider free tier for synthetic Uptime and Alerting",
+      "service": "Uptime and Alerting",
+      "current_cost": 900.0,
+      "potential_savings": 900.0,
+      "recommendation_type": "free_tier",
+      "description": "Basic HTTP health checks and webhook alerts often fit within free-tier monitoring allowances; check current free-tier limits on the chosen provider's pricing page.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Consolidate redundant health check endpoints down to critical user flows.",
+        "Configure free-tier uptime alerts routed to Slack or email webhooks."
+      ],
+      "cloud_providers": [
+        "GCP",
+        "Azure"
+      ]
+    },
+    {
+      "title": "Enable Object Storage lifecycle tiering to archive",
+      "service": "Object Storage",
+      "current_cost": 2800.0,
+      "potential_savings": 1100.0,
+      "recommendation_type": "storage_tiering",
+      "description": "Moving older statement exports and historical uploads to infrequent-access or archive tiers provides estimated storage savings; verify retrieval fees on provider pricing pages.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Tag objects by age and access frequency in the storage bucket.",
+        "Add lifecycle policies transitioning objects older than 30 days to cool/archive tiers."
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Cache static React assets behind CDN to cut egress",
+      "service": "Outbound Data Transfer",
+      "current_cost": 3800.0,
+      "potential_savings": 1500.0,
+      "recommendation_type": "architecture_optimization",
+      "description": "Serving immutable React bundles and compressed API responses via edge caching reduces origin egress volume for estimated transfer savings; check CDN bandwidth rates on provider pricing pages.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Set long-lived Cache-Control headers on hashed static React assets.",
+        "Enable Brotli/gzip compression and edge caching in front of the origin bucket."
+      ],
+      "cloud_providers": [
+        "AWS",
+        "DigitalOcean"
+      ]
+    }
+  ],
+  "summary": {
+    "total_potential_savings": 18300.0,
+    "savings_percentage": 29.76,
+    "recommendations_count": 7,
+    "high_impact_recommendations": 0
+  },
+  "metadata": {
+    "model": "mock-fixture (illustrative sample)",
+    "generated_at": "2026-12-06T07:29:32Z",
+    "data_is_synthetic": true,
+    "disclaimer": "Illustrative sample produced from mock LLM responses. All billing records are synthetic and all cost-saving figures are estimates only; verify current rates on each cloud provider official pricing page."
+  }
+}

@@ -1,0 +1,16 @@
+Sure! Here is the extracted project profile in JSON format:
+
+```json
+{
+  "name": "Wrapped Prose Project",
+  "budget_inr_per_month": 40000,
+  "description": "A simple web application extracted from wrapped markdown prose.",
+  "tech_stack": {
+    "backend": "FastAPI",
+    "database": "PostgreSQL"
+  },
+  "non_functional_requirements": ["HTTPS"]
+}
+```
+
+Let me know if you need anything else!

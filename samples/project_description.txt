@@ -1,0 +1,1 @@
+Build FinPulse Analytics Portal, a personal finance analytics SaaS with Python FastAPI backend, PostgreSQL database, Redis cache, and React frontend. Monthly budget: 50000 INR. Requires 99.9% uptime SLA, audit logging, and sub-200ms p95 API latency.

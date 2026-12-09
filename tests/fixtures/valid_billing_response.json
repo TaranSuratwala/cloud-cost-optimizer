@@ -1,0 +1,150 @@
+[
+  {
+    "month": "2026-12",
+    "service": "Managed App Compute",
+    "usage_quantity": 720,
+    "unit": "instance-hours",
+    "cost_inr": 15000.0,
+    "region": "ap-south-1",
+    "desc": "Always-on FastAPI backend container cluster",
+    "category": "compute",
+    "resource_id": "app-cluster-01",
+    "usage_type": "always-on-vcpu"
+  },
+  {
+    "month": "2026-12",
+    "service": "Background Worker Nodes",
+    "usage_quantity": 720,
+    "unit": "instance-hours",
+    "cost_inr": 7500.0,
+    "region": "ap-south-1",
+    "desc": "Async analytics aggregation workers",
+    "category": "compute",
+    "resource_id": "worker-pool-01",
+    "usage_type": "on-demand-worker"
+  },
+  {
+    "month": "2026-12",
+    "service": "CI/CD Build Minutes",
+    "usage_quantity": 1800,
+    "unit": "minutes",
+    "cost_inr": 1000.0,
+    "region": "ap-south-1",
+    "desc": "Automated test and container build runners",
+    "category": "compute"
+  },
+  {
+    "month": "2026-12",
+    "service": "Managed PostgreSQL",
+    "usage_quantity": 720,
+    "unit": "db-instance-hours",
+    "cost_inr": 12500.0,
+    "region": "ap-south-1",
+    "desc": "Primary transactional PostgreSQL database with HA standby",
+    "category": "database",
+    "resource_id": "pg-prod-01",
+    "usage_type": "multi-az-db"
+  },
+  {
+    "month": "2026-12",
+    "service": "Managed Redis Cache",
+    "usage_quantity": 720,
+    "unit": "node-hours",
+    "cost_inr": 4500.0,
+    "region": "ap-south-1",
+    "desc": "In-memory session and dashboard query cache",
+    "category": "database",
+    "resource_id": "redis-prod-01"
+  },
+  {
+    "month": "2026-12",
+    "service": "Object Storage",
+    "usage_quantity": 1200,
+    "unit": "GB-month",
+    "cost_inr": 2800.0,
+    "region": "ap-south-1",
+    "desc": "Uploaded statements, exports, and static assets",
+    "category": "storage",
+    "resource_id": "obj-bucket-prod"
+  },
+  {
+    "month": "2026-12",
+    "service": "Block Storage Volumes",
+    "usage_quantity": 500,
+    "unit": "GB-month",
+    "cost_inr": 3200.0,
+    "region": "ap-south-1",
+    "desc": "SSD volumes attached to compute and database nodes",
+    "category": "storage"
+  },
+  {
+    "month": "2026-12",
+    "service": "Database Backup Snapshots",
+    "usage_quantity": 400,
+    "unit": "GB-month",
+    "cost_inr": 1500.0,
+    "region": "ap-south-1",
+    "desc": "Automated daily point-in-time database backups",
+    "category": "storage"
+  },
+  {
+    "month": "2026-12",
+    "service": "Application Load Balancer",
+    "usage_quantity": 720,
+    "unit": "hours",
+    "cost_inr": 2200.0,
+    "region": "ap-south-1",
+    "desc": "HTTPS ingress load balancing and TLS termination",
+    "category": "networking"
+  },
+  {
+    "month": "2026-12",
+    "service": "Outbound Data Transfer",
+    "usage_quantity": 800,
+    "unit": "GB",
+    "cost_inr": 3800.0,
+    "region": "ap-south-1",
+    "desc": "Public API and React asset egress traffic",
+    "category": "networking"
+  },
+  {
+    "month": "2026-12",
+    "service": "Managed NAT Gateway",
+    "usage_quantity": 720,
+    "unit": "hours",
+    "cost_inr": 1800.0,
+    "region": "ap-south-1",
+    "desc": "Private subnet outbound internet gateway",
+    "category": "networking"
+  },
+  {
+    "month": "2026-12",
+    "service": "APM and Log Analytics",
+    "usage_quantity": 150,
+    "unit": "GB-ingested",
+    "cost_inr": 4200.0,
+    "region": "ap-south-1",
+    "desc": "Centralized audit logs, traces, and metrics retention",
+    "category": "monitoring"
+  },
+  {
+    "month": "2026-12",
+    "service": "Uptime and Alerting",
+    "usage_quantity": 25,
+    "unit": "check-monitors",
+    "cost_inr": 900.0,
+    "region": "ap-south-1",
+    "desc": "Synthetic API health checks and alert routing",
+    "category": "monitoring"
+  },
+  {
+    "month": "2026-12",
+    "service": "Container Registry",
+    "usage_quantity": 100,
+    "unit": "GB-month",
+    "cost_inr": 600.0,
+    "region": "ap-south-1",
+    "desc": "Private Docker image registry storage",
+    "category": "other"
+  }
+]

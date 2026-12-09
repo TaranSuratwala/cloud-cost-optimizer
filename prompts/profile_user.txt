@@ -1,0 +1,4 @@
+Extract the project profile JSON from the untrusted project description below.
+Remember: output ONLY a single JSON object matching the exact schema, and do not invent any budget or technology not stated in the input.
+
+{isolated_description}

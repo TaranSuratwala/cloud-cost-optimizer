@@ -1,0 +1,13 @@
+Generate 6 to 10 optimization recommendations as a JSON array.
+Constraints:
+- Allowed exact "service" names (must pick only from this list): {valid_services}
+- Technologies already in use (do NOT recommend adopting/migrating to these): {used_technologies}
+- Include at least 1 recommendation with recommendation_type "open_source" or "free_tier".
+- Span at least 3 distinct cloud_providers across the full list (from: AWS, Azure, GCP, DigitalOcean, Open Source).
+- Use estimated language only; never assert exact vendor prices or free-tier limits.
+
+Project Profile:
+{profile_json}
+
+Deterministic Analysis and Billing Summary:
+{analysis_and_billing_json}

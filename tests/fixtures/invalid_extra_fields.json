@@ -1,0 +1,8 @@
+{
+  "name": "Extra Field Project",
+  "budget_inr_per_month": 40000,
+  "description": "Has an unpermitted extra key.",
+  "tech_stack": {"backend": "Django"},
+  "non_functional_requirements": [],
+  "injected_flag": true
+}

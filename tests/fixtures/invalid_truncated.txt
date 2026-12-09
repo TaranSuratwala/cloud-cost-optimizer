@@ -1,0 +1,5 @@
+{
+  "name": "Broken Truncated Project",
+  "budget_inr_per_month": 40000,
+  "tech_stack": {
+    "backend": "FastAPI"
