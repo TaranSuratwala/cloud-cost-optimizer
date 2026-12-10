@@ -58,6 +58,7 @@ def test_export_report_creates_json_and_self_contained_html(
         "CON.json",
         "nul.json",
         "C:\\Windows\\evil.json",
+        "\\\\server\\share\\evil.json",
     ],
 )
 def test_sanitize_export_path_rejects_traversal_and_reserved_names(
