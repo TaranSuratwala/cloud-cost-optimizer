@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import html
 import re
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any
 
 from cco.config import AppConfig
@@ -47,6 +47,8 @@ def sanitize_export_path(
         raise ValidationError("Export path cannot be empty.")
     if cleaned.startswith("~"):
         raise ValidationError("Home-directory expansion ('~') is not allowed in export paths.")
+    if PureWindowsPath(cleaned).drive or cleaned.startswith("\\"):
+        raise ValidationError("Windows absolute paths are not allowed in export paths.")
 
     candidate = Path(cleaned)
     for part in candidate.parts:
