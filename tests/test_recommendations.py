@@ -78,6 +78,13 @@ def test_recommendations_reject_adopting_already_used_tech_but_allow_optimizing_
     # Baseline fixture optimizes existing PostgreSQL via reserved capacity -> must pass.
     assert validate_recommendations(recs, analysis=analysis, profile=profile) == []
 
+    # Recommending migrating a paid managed DB to open-source/self-hosted edition is allowed (Spec 2.5.3).
+    recs_oss = copy.deepcopy(recs)
+    recs_oss[1]["recommendation_type"] = "open_source"
+    recs_oss[1]["title"] = "Migrate Managed PostgreSQL to Open-Source PostgreSQL"
+    recs_oss[1]["description"] = "Switch to self-hosted open-source PostgreSQL for estimated savings."
+    assert validate_recommendations(recs_oss, analysis=analysis, profile=profile) == []
+
     # Recommending migrating/adopting Redis (already in tech_stack) -> must fail.
     recs[2]["title"] = "Migrate to Redis for worker queues"
     recs[2]["description"] = "Switch to Redis instead of current queue."

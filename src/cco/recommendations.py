@@ -69,6 +69,10 @@ _ADOPTION_VERB_RE = re.compile(
     r"deploy\s+(?:a\s+)?new|introduce)\b",
     re.IGNORECASE,
 )
+_OPEN_SOURCE_QUALIFIER_RE = re.compile(
+    r"\b(?:open[\s-]*source|self[\s-]*host(?:ed)?|community\s+edition)\b",
+    re.IGNORECASE,
+)
 
 
 def extract_used_technologies(profile: dict[str, Any]) -> list[str]:
@@ -107,10 +111,14 @@ def find_already_used_adoption(
         for tech in used_technologies
     ]
 
+    rec_type = str(recommendation.get("recommendation_type") or "")
     for field_text in text_fields:
         for match in _ADOPTION_VERB_RE.finditer(field_text):
             # Look only at the phrase immediately following the adoption verb (up to clause end).
             clause_tail = re.split(r"[.;\n]", field_text[match.end() :], maxsplit=1)[0][:60]
+            if rec_type == "open_source" and _OPEN_SOURCE_QUALIFIER_RE.search(clause_tail):
+                # Spec 2.5.3 allows migrating a paid managed stack item to its open-source edition.
+                continue
             for tech, pat in tech_patterns:
                 if pat.search(clause_tail):
                     return tech
